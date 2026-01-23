@@ -131,23 +131,6 @@ export function JobApplicationForm() {
         />
       </div>
 
-      {/* Phone Number */}
-      <div className="space-y-2">
-        <Label htmlFor="phone" className="flex items-center gap-2 text-foreground font-medium">
-          <Phone className="h-4 w-4 text-primary" />
-          Nomor HP <span className="text-destructive">*</span>
-        </Label>
-        <Input
-          id="phone"
-          name="phone"
-          type="tel"
-          placeholder="Contoh: 081234567890"
-          value={formData.phone}
-          onChange={handleInputChange}
-          className="bg-accent border-border focus:border-primary focus:ring-primary"
-        />
-      </div>
-
       {/* Email */}
       <div className="space-y-2">
         <Label htmlFor="email" className="flex items-center gap-2 text-foreground font-medium">
@@ -160,6 +143,23 @@ export function JobApplicationForm() {
           type="email"
           placeholder="contoh@email.com"
           value={formData.email}
+          onChange={handleInputChange}
+          className="bg-accent border-border focus:border-primary focus:ring-primary"
+        />
+      </div>
+
+      {/* Phone Number */}
+      <div className="space-y-2">
+        <Label htmlFor="phone" className="flex items-center gap-2 text-foreground font-medium">
+          <Phone className="h-4 w-4 text-primary" />
+          Nomor HP <span className="text-destructive">*</span>
+        </Label>
+        <Input
+          id="phone"
+          name="phone"
+          type="tel"
+          placeholder="Contoh: 081234567890"
+          value={formData.phone}
           onChange={handleInputChange}
           className="bg-accent border-border focus:border-primary focus:ring-primary"
         />
