@@ -10,7 +10,16 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
-import { Upload, FileText, Link, User, Phone, Mail, Briefcase, CheckCircle } from "lucide-react";
+import {
+  Upload,
+  FileText,
+  Link,
+  User,
+  Phone,
+  Mail,
+  Briefcase,
+  CheckCircle,
+} from "lucide-react";
 
 const positions = [
   "Software Engineer",
@@ -46,7 +55,7 @@ export function JobApplicationForm() {
 
   const handleFileChange = (
     e: React.ChangeEvent<HTMLInputElement>,
-    type: "cv" | "biodata"
+    type: "cv" | "biodata",
   ) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -62,7 +71,12 @@ export function JobApplicationForm() {
     e.preventDefault();
 
     // Validation
-    if (!formData.fullName || !formData.phone || !formData.email || !formData.position) {
+    if (
+      !formData.fullName ||
+      !formData.phone ||
+      !formData.email ||
+      !formData.position
+    ) {
       toast({
         title: "Error",
         description: "Mohon lengkapi semua field yang wajib diisi.",
@@ -96,7 +110,8 @@ export function JobApplicationForm() {
 
     toast({
       title: "Lamaran Berhasil Dikirim!",
-      description: "Terima kasih telah melamar. Tim HR kami akan segera menghubungi Anda.",
+      description:
+        "Terima kasih telah melamar. Tim HR kami akan segera menghubungi Anda.",
     });
 
     // Reset form
@@ -116,7 +131,10 @@ export function JobApplicationForm() {
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Full Name */}
       <div className="space-y-2">
-        <Label htmlFor="fullName" className="flex items-center gap-2 text-foreground font-medium">
+        <Label
+          htmlFor="fullName"
+          className="flex items-center gap-2 text-foreground font-medium"
+        >
           <User className="h-4 w-4 text-primary" />
           Nama Lengkap <span className="text-destructive">*</span>
         </Label>
@@ -133,7 +151,10 @@ export function JobApplicationForm() {
 
       {/* Email */}
       <div className="space-y-2">
-        <Label htmlFor="email" className="flex items-center gap-2 text-foreground font-medium">
+        <Label
+          htmlFor="email"
+          className="flex items-center gap-2 text-foreground font-medium"
+        >
           <Mail className="h-4 w-4 text-primary" />
           Email <span className="text-destructive">*</span>
         </Label>
@@ -150,7 +171,10 @@ export function JobApplicationForm() {
 
       {/* Phone Number */}
       <div className="space-y-2">
-        <Label htmlFor="phone" className="flex items-center gap-2 text-foreground font-medium">
+        <Label
+          htmlFor="phone"
+          className="flex items-center gap-2 text-foreground font-medium"
+        >
           <Phone className="h-4 w-4 text-primary" />
           Nomor HP <span className="text-destructive">*</span>
         </Label>
@@ -167,13 +191,18 @@ export function JobApplicationForm() {
 
       {/* Position */}
       <div className="space-y-2">
-        <Label htmlFor="position" className="flex items-center gap-2 text-foreground font-medium">
+        <Label
+          htmlFor="position"
+          className="flex items-center gap-2 text-foreground font-medium"
+        >
           <Briefcase className="h-4 w-4 text-primary" />
           Posisi yang Dilamar <span className="text-destructive">*</span>
         </Label>
         <Select
           value={formData.position}
-          onValueChange={(value) => setFormData((prev) => ({ ...prev, position: value }))}
+          onValueChange={(value) =>
+            setFormData((prev) => ({ ...prev, position: value }))
+          }
         >
           <SelectTrigger className="bg-accent border-border focus:border-primary focus:ring-primary">
             <SelectValue placeholder="Pilih posisi yang dilamar" />
@@ -190,7 +219,10 @@ export function JobApplicationForm() {
 
       {/* CV Upload */}
       <div className="space-y-2">
-        <Label htmlFor="cv" className="flex items-center gap-2 text-foreground font-medium">
+        <Label
+          htmlFor="cv"
+          className="flex items-center gap-2 text-foreground font-medium"
+        >
           <FileText className="h-4 w-4 text-primary" />
           Upload CV <span className="text-destructive">*</span>
         </Label>
@@ -223,7 +255,10 @@ export function JobApplicationForm() {
 
       {/* Biodata Upload */}
       <div className="space-y-2">
-        <Label htmlFor="biodata" className="flex items-center gap-2 text-foreground font-medium">
+        <Label
+          htmlFor="biodata"
+          className="flex items-center gap-2 text-foreground font-medium"
+        >
           <FileText className="h-4 w-4 text-primary" />
           Upload Biodata Lengkap <span className="text-destructive">*</span>
         </Label>
@@ -256,9 +291,12 @@ export function JobApplicationForm() {
 
       {/* Portfolio Link */}
       <div className="space-y-2">
-        <Label htmlFor="portfolioLink" className="flex items-center gap-2 text-foreground font-medium">
+        <Label
+          htmlFor="portfolioLink"
+          className="flex items-center gap-2 text-foreground font-medium"
+        >
           <Link className="h-4 w-4 text-primary" />
-          Link Portofolio <span className="text-muted-foreground text-sm">(Opsional)</span>
+          Link Portofolio{" "}
         </Label>
         <Input
           id="portfolioLink"
@@ -269,6 +307,9 @@ export function JobApplicationForm() {
           onChange={handleInputChange}
           className="bg-accent border-border focus:border-primary focus:ring-primary"
         />
+        <p className="text-sm text-muted-foreground">
+          Opsional: LinkedIn, GitHub, Website pribadi, dll.
+        </p>
       </div>
 
       {/* Submit Button */}
